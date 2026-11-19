@@ -1,12 +1,13 @@
 # Browser Glass
 
-Tahoe wallpaper and glass styling for ChatGPT, DuckDuckGo, YouTube, HackerTube, Docker, GitHub, and Reddit, with ChatGPT reasoning shortcuts and Markentum daily reading lessons on the new tab page.
+Tahoe wallpaper and glass styling for ChatGPT, Gemini, DuckDuckGo, YouTube, HackerTube, Docker, GitHub, and Reddit, with ChatGPT reasoning shortcuts and Markentum daily reading lessons on the new tab page.
 
 Version 0.9.2.
 
 - Uses a still captured from the desktop's Tahoe wallpaper, sized to the display width.
 - Aligns the wallpaper with the window's desktop position, with browser-frame compensation and automatic move/resize updates.
 - Gives ChatGPT a glass appearance with Catppuccin colors, blur, and high-contrast text selection.
+- Gives Gemini the aligned Tahoe wallpaper, glass reading pane and controls, and JetBrainsMono Nerd Font, following its light or dark theme.
 - Follows DuckDuckGo's light or dark theme and uses JetBrainsMono Nerd Font for search results.
 - Gives YouTube a wallpaper background and blurred glass header and sidebar, following its light or dark theme.
 - Redirects the YouTube homepage to HackerTube while preserving video and other YouTube links.
@@ -24,9 +25,38 @@ Version 0.9.2.
 1. Open `vivaldi://extensions`.
 2. Enable **Developer mode**.
 3. Choose **Load unpacked** and select this folder.
-4. Refresh ChatGPT, DuckDuckGo, YouTube, HackerTube, Docker, GitHub, and Reddit tabs after loading the extension.
+4. Refresh ChatGPT, Gemini, DuckDuckGo, YouTube, HackerTube, Docker, GitHub, and Reddit tabs after loading the extension.
 
 Shortcut: **Shift+Tab** cycles Instant → Medium → High → Instant. XHigh/Pro remain manual-only.
+
+## Install the redirect in Safari
+
+Build the Safari extension from this folder:
+
+```sh
+python3 -B scripts/build-safari.py
+```
+
+This creates `build/safari`, a redirect-only extension using the same rules as
+the Vivaldi version. It requests access to YouTube only and does not change
+Safari's new tab page or website styling.
+
+In Safari versions with **Add Temporary Extension**:
+
+1. Open **Safari → Settings → Advanced** and enable **Show features for web developers**.
+2. In **Settings → Developer**, click **Add Temporary Extension…** and authenticate if prompted.
+3. Select this repository's `build/safari` folder.
+4. Enable **Browser Glass Redirect** in **Settings → Extensions** and allow access to `youtube.com` and `www.youtube.com` when prompted. Enable it for each Safari profile where you want redirects.
+5. Open `https://www.youtube.com/` to check that it redirects to HackerTube. Video links should still open on YouTube.
+
+Safari removes temporary extensions when it quits or after 24 hours; add the
+folder again to restore the redirect. For a persistent installation, package
+`build/safari` as a Safari web extension app using Xcode and sign it for
+distribution. See Apple's [installation instructions](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension)
+and [packaging instructions](https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari).
+
+After changing the redirect rules, run the build command again and reload the
+temporary extension in Safari's Extensions settings.
 
 ## YouTube homepage redirect
 

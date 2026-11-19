@@ -5,130 +5,72 @@
   "description": "Tahoe wallpaper and glass across your browser, with Markentum daily reading lessons on the new tab page.",
   "content_scripts": [
     {
-      "matches": [
-        "https://chatgpt.com/*",
-        "https://chat.openai.com/*"
-      ],
-      "js": [
-        "wallpaper.js"
-      ],
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["wallpaper.js"],
       "run_at": "document_start",
-      "css": [
-        "glass.css"
-      ]
+      "css": ["glass.css"]
     },
     {
-      "matches": [
-        "https://chatgpt.com/*",
-        "https://chat.openai.com/*"
-      ],
-      "js": [
-        "content.js"
-      ],
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["content.js"],
       "run_at": "document_idle"
     },
     {
-      "matches": [
-        "https://duckduckgo.com/*"
-      ],
-      "js": [
-        "wallpaper.js"
-      ],
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["wallpaper.js"],
       "run_at": "document_start",
-      "css": [
-        "duckduckgo.css"
-      ]
+      "css": ["wallpaper-sites.css", "gemini.css"]
     },
     {
-      "matches": [
-        "https://www.youtube.com/*",
-        "https://youtube.com/*"
-      ],
-      "js": [
-        "wallpaper.js"
-      ],
+      "matches": ["https://duckduckgo.com/*"],
+      "js": ["wallpaper.js"],
       "run_at": "document_start",
-      "css": [
-        "wallpaper-sites.css",
-        "youtube.css"
-      ]
+      "css": ["duckduckgo.css"]
     },
     {
-      "matches": [
-        "https://hackertube.org/*"
-      ],
-      "js": [
-        "wallpaper.js"
-      ],
+      "matches": ["https://www.youtube.com/*", "https://youtube.com/*"],
+      "js": ["wallpaper.js"],
       "run_at": "document_start",
-      "css": [
-        "wallpaper-sites.css",
-        "hackertube.css"
-      ]
+      "css": ["wallpaper-sites.css", "youtube.css"]
     },
     {
-      "matches": [
-        "https://docs.docker.com/*"
-      ],
-      "js": [
-        "wallpaper.js"
-      ],
+      "matches": ["https://hackertube.org/*"],
+      "js": ["wallpaper.js"],
       "run_at": "document_start",
-      "css": [
-        "wallpaper-sites.css",
-        "docker-docs.css"
-      ]
+      "css": ["wallpaper-sites.css", "hackertube.css"]
     },
     {
-      "matches": [
-        "https://docker.com/*",
-        "https://www.docker.com/*"
-      ],
-      "js": [
-        "wallpaper.js"
-      ],
+      "matches": ["https://docs.docker.com/*"],
+      "js": ["wallpaper.js"],
       "run_at": "document_start",
-      "css": [
-        "wallpaper-sites.css",
-        "docker.css"
-      ]
+      "css": ["wallpaper-sites.css", "docker-docs.css"]
     },
     {
-      "matches": [
-        "https://reddit.com/*",
-        "https://www.reddit.com/*"
-      ],
-      "js": [
-        "wallpaper.js"
-      ],
+      "matches": ["https://docker.com/*", "https://www.docker.com/*"],
+      "js": ["wallpaper.js"],
       "run_at": "document_start",
-      "css": [
-        "wallpaper-sites.css",
-        "reddit.css"
-      ]
+      "css": ["wallpaper-sites.css", "docker.css"]
     },
     {
-      "matches": [
-        "https://github.com/*"
-      ],
-      "js": [
-        "wallpaper.js"
-      ],
+      "matches": ["https://reddit.com/*", "https://www.reddit.com/*"],
+      "js": ["wallpaper.js"],
       "run_at": "document_start",
-      "css": [
-        "wallpaper-sites.css",
-        "github.css"
-      ]
+      "css": ["wallpaper-sites.css", "reddit.css"]
+    },
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["wallpaper.js"],
+      "run_at": "document_start",
+      "css": ["wallpaper-sites.css", "github.css"]
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": [
-        "tahoe-day.jpg"
-      ],
+      "resources": ["tahoe-day.jpg"],
       "matches": [
         "https://chatgpt.com/*",
         "https://chat.openai.com/*",
+        "https://gemini.google.com/*",
         "https://duckduckgo.com/*",
         "https://www.youtube.com/*",
         "https://youtube.com/*",
@@ -145,14 +87,8 @@
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
-  "permissions": [
-    "storage",
-    "declarativeNetRequestWithHostAccess"
-  ],
-  "host_permissions": [
-    "*://youtube.com/*",
-    "*://www.youtube.com/*"
-  ],
+  "permissions": ["storage", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": ["*://youtube.com/*", "*://www.youtube.com/*"],
   "declarative_net_request": {
     "rule_resources": [
       {

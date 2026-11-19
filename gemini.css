@@ -1,0 +1,117 @@
+/* Follow Gemini's selected theme while retaining its text and accent colors. */
+:root {
+  --cgh-gemini-font: "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --cgh-site-tint: rgba(255, 255, 255, .34);
+  --cgh-gemini-glass: rgba(239, 241, 245, .78);
+  --cgh-gemini-card: rgba(255, 255, 255, .66);
+  --cgh-gemini-reading: rgba(239, 241, 245, .65);
+}
+
+/* Target text rather than all descendants so symbol fonts and math survive. */
+body,
+body :is(button, input, textarea, p, h1, h2, h3, h4, h5, h6, li, td, th, label, pre, code, .markdown, .query-text, .ql-editor, .conversation-title, .mat-mdc-menu-item-text),
+body [class*="gds-"]:not(mat-icon):not([class*="icon"]):not([class*="symbol"]) {
+  font-family: var(--cgh-gemini-font) !important;
+}
+
+html.dark-theme,
+html:has(body.dark-theme),
+html:has(body > .dark-theme) {
+  --cgh-site-tint: rgba(17, 17, 27, .34);
+  --cgh-gemini-glass: rgba(30, 30, 46, .78);
+  --cgh-gemini-card: rgba(49, 50, 68, .66);
+  --cgh-gemini-reading: rgba(24, 24, 37, .65);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.light-theme):not(:has(body.light-theme, body > .light-theme)) {
+    --cgh-site-tint: rgba(17, 17, 27, .34);
+    --cgh-gemini-glass: rgba(30, 30, 46, .78);
+    --cgh-gemini-card: rgba(49, 50, 68, .66);
+    --cgh-gemini-reading: rgba(24, 24, 37, .65);
+  }
+}
+
+/* The app paints these full-page layers above the body's wallpaper. */
+bard-app,
+chat-app,
+bard-sidenav-container,
+bard-sidenav-content,
+main,
+.app-container,
+.chat-app,
+.main-content,
+.bard-sidenav-container,
+.mat-drawer-container,
+.mat-drawer-content,
+chat-window,
+.chat-window,
+.chat-window-container,
+.chat-container,
+.conversation-container,
+.query-content,
+.response-container,
+model-response,
+input-container,
+.bottom-container,
+.input-area-container,
+.input-area-background,
+.input-gradient {
+  background: transparent !important;
+}
+
+/* One continuous reading pane keeps text legible over the wallpaper. */
+bard-sidenav-content {
+  background: var(--cgh-gemini-reading) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(104%);
+  backdrop-filter: blur(16px) saturate(104%);
+}
+
+/* Gemini's opaque footer fade becomes a black seam over a clear background. */
+input-container.input-gradient::before,
+input-container.input-gradient::after {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Ambient app glows would add another fill above the reading pane. */
+.lm-glow,
+.nl-canvas {
+  display: none !important;
+}
+
+.mat-drawer,
+bard-sidenav,
+side-navigation-v2,
+.initial-input-area-container {
+  background: var(--cgh-gemini-glass) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* One sidebar surface avoids compounding the translucent tint and blur. */
+.mat-drawer :is(bard-sidenav, side-navigation-v2) {
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Paint the rounded composer host once, including on the welcome page. */
+input-area-v2 {
+  background: var(--cgh-gemini-glass) !important;
+  border-radius: 32px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .16) !important;
+}
+
+input-area-v2 .input-area,
+input-area-v2 .text-input-field {
+  background: transparent !important;
+  border-radius: inherit;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.user-query-bubble-with-background,
+.suggestion-card {
+  background: var(--cgh-gemini-card) !important;
+}
