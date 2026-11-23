@@ -83,17 +83,19 @@ input-container.input-gradient::after {
 .mat-drawer,
 bard-sidenav,
 side-navigation-v2,
+bard-app > header,
+.top-bar-container {
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
 .initial-input-area-container {
   background: var(--cgh-gemini-glass) !important;
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
-}
-
-/* One sidebar surface avoids compounding the translucent tint and blur. */
-.mat-drawer :is(bard-sidenav, side-navigation-v2) {
-  background: transparent !important;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 
 /* Paint the rounded composer host once, including on the welcome page. */

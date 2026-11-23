@@ -13,6 +13,20 @@ html[data-color-mode="dark"] {
   }
 }
 
+/* Keep navigation continuous with the page wallpaper. */
+.AppHeader,
+.AppHeader-globalBar,
+.AppHeader-localBar,
+.Header,
+#repository-container-header,
+.Layout-sidebar {
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
 /* Paint the page frame itself, including GitHub's React navigation frame.
    Fixed backgrounds align with the body's wallpaper without stacking tints. */
 .application-main,

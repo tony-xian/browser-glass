@@ -1,6 +1,6 @@
 # Browser Glass
 
-Tahoe wallpaper and glass styling for ChatGPT, Gemini, DuckDuckGo, YouTube, HackerTube, Docker, GitHub, and Reddit, with ChatGPT reasoning shortcuts and Markentum daily reading lessons on the new tab page.
+Tahoe wallpaper and glass styling for ChatGPT, Gemini, Gemini Enterprise (Vertex AI Search), DuckDuckGo, YouTube, HackerTube, Docker, GitHub, and Reddit, with ChatGPT reasoning shortcuts and Markentum daily reading lessons on the new tab page.
 
 Version 0.9.3.
 
@@ -8,13 +8,16 @@ Version 0.9.3.
 - Aligns the wallpaper with the window's desktop position, with browser-frame compensation and automatic move/resize updates.
 - Gives ChatGPT a glass appearance with Catppuccin colors, blur, and high-contrast text selection.
 - Gives Gemini the aligned Tahoe wallpaper, glass reading pane and controls, and JetBrainsMono Nerd Font, following its light or dark theme.
+- Gives Gemini Enterprise at vertexaisearch.cloud.google.com the aligned Tahoe wallpaper, transparent navigation and glass search controls and shortcut cards, following the app's theme. Styles its open shadow DOM components as they load.
 - Follows DuckDuckGo's light or dark theme and uses JetBrainsMono Nerd Font for search results.
-- Gives YouTube a wallpaper background and blurred glass header and sidebar, following its light or dark theme.
+- Blends supported sites' top navigation and left sidebars into the wallpaper with transparent backgrounds, preserving glass reading panes, cards and menus.
+- Gives YouTube a clear, untinted wallpaper background, with glass surfaces following its light or dark theme.
+- Hides YouTube's top bar and collapses its reserved space using CSS only.
 - Redirects the YouTube homepage to HackerTube while preserving video and other YouTube links.
-- Gives hackertube.org a wallpaper background, glass header, sidebar and video cards, with Catppuccin colors following the site's theme setting or system preference.
+- Gives hackertube.org a wallpaper background, transparent header and sidebar, and glass video cards, with Catppuccin colors following the site's theme setting or system preference.
 - Reveals the wallpaper around YouTube's watch-page player and disables its ambient background glow.
-- Adds glass navigation and reading surfaces to Docker Docs, following its light or dark theme, and translucent sections on docker.com.
-- Adds the wallpaper and glass navigation, posts, and sidebars to Reddit, following its light or dark theme.
+- Adds glass reading surfaces to Docker Docs, following its light or dark theme, and translucent sections on docker.com.
+- Adds the wallpaper and glass posts and community panels to Reddit, following its light or dark theme.
 - Adds a manual Shift+Tab reasoning shortcut to ChatGPT, preserving picker discovery and focus restoration. It does no work until you use the shortcut.
 - Uses static extension CSS to hide the picker while the shortcut runs.
 - Starts the wallpaper and glass CSS at `document_start`, so the image can load while the page is still loading. ChatGPT reasoning shortcuts keep their stable `document_idle` startup timing.
@@ -25,7 +28,7 @@ Version 0.9.3.
 1. Open `vivaldi://extensions`.
 2. Enable **Developer mode**.
 3. Choose **Load unpacked** and select this folder.
-4. Refresh ChatGPT, Gemini, DuckDuckGo, YouTube, HackerTube, Docker, GitHub, and Reddit tabs after loading the extension.
+4. Refresh ChatGPT, Gemini, Gemini Enterprise, DuckDuckGo, YouTube, HackerTube, Docker, GitHub, and Reddit tabs after loading the extension.
 
 Shortcut: **Shift+Tab** cycles Instant → Medium → High → Instant. XHigh/Pro remain manual-only.
 

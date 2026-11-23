@@ -1,12 +1,27 @@
-/* Follow YouTube's theme while leaving video surfaces and controls intact. */
+/* Keep the wallpaper clear while following YouTube's theme on glass surfaces. */
 :root {
-  --cgh-site-tint: rgba(255, 255, 255, .72);
+  --cgh-site-tint: transparent;
   --cgh-youtube-glass: rgba(255, 255, 255, .78);
 }
 
 html[dark] {
-  --cgh-site-tint: rgba(17, 17, 27, .79);
   --cgh-youtube-glass: rgba(17, 17, 27, .78);
+}
+
+/* Hide the top bar and collapse its reserved space using CSS only. */
+html,
+ytd-app {
+  --ytd-masthead-height: 0px !important;
+  --ytd-toolbar-height: 0px !important;
+}
+
+ytd-masthead,
+#masthead-container.ytd-app {
+  display: none !important;
+}
+
+ytd-page-manager {
+  margin-top: 0 !important;
 }
 
 /* These page shells otherwise cover the body's desktop-aligned wallpaper. */
@@ -53,7 +68,14 @@ ytd-engagement-panel-section-list-renderer {
 ytd-masthead,
 #chips-wrapper.ytd-feed-filter-chip-bar-renderer,
 #chips-wrapper.ytd-filter-chip-bar-renderer,
-#contentContainer.tp-yt-app-drawer,
+#contentContainer.tp-yt-app-drawer {
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
 ytd-playlist-panel-renderer #container {
   background: var(--cgh-youtube-glass) !important;
   -webkit-backdrop-filter: blur(20px);
@@ -66,7 +88,7 @@ ytd-guide-collapsible-section-entry-renderer {
   background-color: transparent !important;
 }
 
-/* The expanded guide is already backed by the drawer's glass surface. */
+/* Let the expanded guide reveal the wallpaper through its drawer. */
 ytd-guide-renderer {
   --yt-spec-base-background: transparent;
 }

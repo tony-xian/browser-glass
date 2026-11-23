@@ -29,7 +29,14 @@ shreddit-app .grid-container,
 }
 
 reddit-header-large header,
-#left-sidebar,
+#left-sidebar {
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
 #right-sidebar-container aside,
 shreddit-post,
 #main-content:has(shreddit-comment-tree) {

@@ -13,7 +13,6 @@ html.dark {
 
 /* One glass plane for the article; retain native text and syntax colors. */
 body main [data-pagefind-body],
-body main > .bg-background-toc,
 body > footer {
   background: var(--cgh-docker-glass) !important;
   backdrop-filter: blur(16px) saturate(104%);
@@ -24,10 +23,20 @@ body > footer > div {
   background: transparent !important;
 }
 
-/* Keep Docker's white header controls legible on a blue glass surface. */
+/* Navigation blends into the same wallpaper as the page frame. */
+body > header,
+body main > .bg-background-toc,
+body main > .bg-background-toc .bg-background-toc,
+body main > aside {
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
 body > header {
-  background: rgba(13, 77, 242, .82) !important;
-  backdrop-filter: blur(16px);
+  color: inherit !important;
 }
 
 body main :is(.card, .download-links),

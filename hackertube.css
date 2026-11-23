@@ -51,7 +51,14 @@
 }
 
 .top,
-.side,
+.side {
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
 .help-card {
   background: var(--cgh-hackertube-glass) !important;
   -webkit-backdrop-filter: blur(16px);

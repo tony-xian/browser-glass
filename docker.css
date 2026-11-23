@@ -23,8 +23,15 @@ body :is(.scheme__dark, .scheme__dark-blue) {
   background: var(--cgh-docker-glass) !important;
 }
 
-/* Keep navigation and menus readable as content scrolls underneath them. */
-.site-header,
+/* Navigation reveals the wallpaper; dropdown menus retain their glass. */
+.site-header {
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
 .site-header .mega-menu-container,
 .site-footer {
   background: var(--cgh-docker-glass) !important;

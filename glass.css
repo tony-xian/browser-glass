@@ -107,12 +107,15 @@ body {
   background-color: transparent !important;
 }
 
-/* Sidebar: more transparent than the main reading plane. */
-#app-shell-sidebar {
-  background: rgba(var(--cgh-crust), .22) !important;
-  backdrop-filter: blur(12px) saturate(102%) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(102%) !important;
-  border-right: 1px solid rgba(205,214,244,.08) !important;
+/* Navigation blends into the wallpaper around the reading pane. */
+#app-shell-sidebar,
+[data-app-shell-main-surface="browser"] > header,
+#page-header {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 /* The current nav rail normally paints bg-surface-secondary. */

@@ -40,7 +40,11 @@ body.body--serp .footer--mobile {
 }
 
 body.body--serp .header-wrap {
-  background-color: rgba(255, 255, 255, .82) !important;
+  background: transparent !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0 !important;
+  box-shadow: none !important;
 }
 
 html.set-theme--dark body.body--serp,
@@ -50,19 +54,9 @@ html.dark-bg body.body--serp {
   background-color: #11111b !important;
 }
 
-html.set-theme--dark body.body--serp .header-wrap,
-html.set-theme--terminal body.body--serp .header-wrap,
-html.dark-bg body.body--serp .header-wrap {
-  background-color: rgba(17, 17, 27, .78) !important;
-}
-
 @media (prefers-color-scheme: dark) {
   html.no-theme body.body--serp {
     --cgh-ddg-tint: rgba(17, 17, 27, .79);
     background-color: #11111b !important;
-  }
-
-  html.no-theme body.body--serp .header-wrap {
-    background-color: rgba(17, 17, 27, .78) !important;
   }
 }
