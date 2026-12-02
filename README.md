@@ -5,10 +5,10 @@ Tahoe wallpaper and glass styling for ChatGPT, Gemini, Gemini Enterprise (Vertex
 Version 0.9.3.
 
 - Uses a still captured from the desktop's Tahoe wallpaper, sized to the display width.
-- Aligns the wallpaper with the window's desktop position, with browser-frame compensation and automatic move/resize updates.
+- Aligns the wallpaper with the window's desktop position, with browser-frame compensation. Alignment updates on startup, resize, focus, and when a tab becomes visible.
 - Gives ChatGPT a glass appearance with Catppuccin colors, blur, and high-contrast text selection.
 - Gives Gemini the aligned Tahoe wallpaper, glass reading pane and controls, and JetBrainsMono Nerd Font, following its light or dark theme.
-- Gives Gemini Enterprise at vertexaisearch.cloud.google.com the aligned Tahoe wallpaper, transparent navigation and glass search controls and shortcut cards, following the app's theme. Styles its open shadow DOM components as they load.
+- Gives Gemini Enterprise at vertexaisearch.cloud.google.com the aligned Tahoe wallpaper, transparent outer surfaces, and a tint that follows the app's theme.
 - Follows DuckDuckGo's light or dark theme and uses JetBrainsMono Nerd Font for search results.
 - Blends supported sites' top navigation and left sidebars into the wallpaper with transparent backgrounds, preserving glass reading panes, cards and menus.
 - Gives YouTube a clear, untinted wallpaper background, with glass surfaces following its light or dark theme.
@@ -19,7 +19,7 @@ Version 0.9.3.
 - Adds glass reading surfaces to Docker Docs, following its light or dark theme, and translucent sections on docker.com.
 - Adds the wallpaper and glass posts and community panels to Reddit, following its light or dark theme.
 - Starts the wallpaper and glass CSS at `document_start`, so the image can load while the page is still loading.
-- Loads the wallpaper directly from extension CSS with a runtime extension URL override, pauses alignment polling in hidden tabs, and updates styles only when window geometry changes.
+- Loads the wallpaper directly from extension CSS with a runtime extension URL override, and updates alignment styles only when window geometry changes in a visible tab.
 
 ## Install in Vivaldi
 
@@ -36,8 +36,7 @@ Keep this key unchanged. It is public identity data, not a private signing key.
 
 When upgrading from 0.9.2, load this folder again with **Load unpacked** in each
 Vivaldi profile and verify the ID above is enabled. Remove the old Browser Glass
-entry after the new one works. This is a new extension identity, so its theme
-and lesson rotation preferences start fresh. The bundled lessons are unchanged.
+entry after the new one works.
 Repeat on the other Mac using the same updated checkout. Startup and homepage
 URLs can then sync safely between Macs.
 
@@ -58,21 +57,11 @@ not make a new page request and therefore may bypass the redirect.
 Reload Browser Glass at `vivaldi://extensions` after updating, and allow its
 YouTube site access if prompted.
 
-## Vivaldi window frame
-
-The optional `vivaldi-ui/frame.css` stylesheet reduces Vivaldi’s auto-hide
-window surround from 6px to 0px. Suitcase’s `vivaldi-setup.py` selects this folder
-for both profiles when Browser Glass is checked out beside Suitcase. This
-stylesheet styles browser chrome; it is separate from extension content scripts.
-Its selector matches Vivaldi 8.3’s `:not(.first-start)` specificity so the
-override takes precedence. Restart Vivaldi after changing this stylesheet.
-
 ## Markentum start page
 
 Markentum is now part of this extension. New tabs use the same bundled Tahoe
 wallpaper, desktop alignment, dark tint, and 16px glass blur as Browser Glass.
-Daily lessons, the **next** button / **n** shortcut, and per-profile theme choices
-are retained. The start page works offline and makes no photo-feed requests.
+The start page selects a lesson by local date and works offline.
 
 Reload Browser Glass at `vivaldi://extensions`, then disable the separate
 Markentum extension so only Browser Glass controls new tabs. In Vivaldi Settings
@@ -92,16 +81,14 @@ python3 -B build-lessons.py
 ```
 
 `lessons.json` is a local, git-ignored cache of reading notes. Without it, the
-wallpaper and theme controls still work and the page shows a setup hint.
-Theme and rotation storage belongs to Browser Glass, so choose your theme once
-per profile after switching from the separate Markentum extension.
+wallpaper still appears and the page shows a setup hint.
 
 ## Verify wallpaper startup
 
-Run `node --test tests/*.test.cjs` to check early wallpaper initialization on all supported sites, hidden-tab polling, and window alignment.
+Run `node --test tests/*.test.cjs` to check early wallpaper initialization on all supported sites, and window alignment on browser events.
 
 Run `python3 -B -m unittest discover -s tests -v` for the reading-note parser.
-The Node suite also checks daily selection, rotation, themes, and missing lessons.
+The Node suite also checks daily selection and missing lessons.
 
 ## Match the Mac desktop wallpaper
 

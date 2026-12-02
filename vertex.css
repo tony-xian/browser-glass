@@ -1,21 +1,15 @@
 /* Gemini Enterprise (Vertex AI Search) follows the app's selected theme. */
 :root {
   --cgh-site-tint: rgba(255, 255, 255, .34);
-  --cgh-vertex-glass: rgba(239, 241, 245, .78);
-  --cgh-vertex-card: rgba(255, 255, 255, .66);
 }
 
 html:has(body.dark-theme) {
   --cgh-site-tint: rgba(17, 17, 27, .34);
-  --cgh-vertex-glass: rgba(30, 30, 46, .78);
-  --cgh-vertex-card: rgba(49, 50, 68, .66);
 }
 
 @media (prefers-color-scheme: dark) {
   html:not(:has(body.light-theme, body.dark-theme)) {
     --cgh-site-tint: rgba(17, 17, 27, .34);
-    --cgh-vertex-glass: rgba(30, 30, 46, .78);
-    --cgh-vertex-card: rgba(49, 50, 68, .66);
   }
 }
 

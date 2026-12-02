@@ -24,11 +24,6 @@
       "css": ["wallpaper-sites.css", "vertex.css"]
     },
     {
-      "matches": ["https://vertexaisearch.cloud.google.com/*"],
-      "js": ["vertex.js"],
-      "run_at": "document_idle"
-    },
-    {
       "matches": ["https://duckduckgo.com/*"],
       "js": ["wallpaper.js"],
       "run_at": "document_start",
@@ -95,7 +90,7 @@
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
-  "permissions": ["storage", "declarativeNetRequestWithHostAccess"],
+  "permissions": ["declarativeNetRequestWithHostAccess"],
   "host_permissions": ["*://youtube.com/*", "*://www.youtube.com/*"],
   "declarative_net_request": {
     "rule_resources": [

@@ -10,7 +10,6 @@ const source = fs.readFileSync(path.join(root, 'wallpaper.js'), 'utf8');
 function fixture({ hidden = false, hasRoot = true } = {}) {
   const properties = new Map();
   const writes = [];
-  const intervals = new Map();
   const events = new Map();
   const style = {
     getPropertyValue: key => properties.get(key) || '',
@@ -19,7 +18,6 @@ function fixture({ hidden = false, hasRoot = true } = {}) {
   const rootElement = { style };
   const listen = (name, callback) => events.set(name, callback);
   const document = { hidden, documentElement: hasRoot ? rootElement : null, addEventListener: listen };
-  let nextTimer = 0;
   let observer;
   const context = {
     document,
@@ -30,15 +28,13 @@ function fixture({ hidden = false, hasRoot = true } = {}) {
       screen: { width: 2560, height: 1440, availLeft: 0 },
       addEventListener: listen,
     },
-    setInterval(callback) { const id = ++nextTimer; intervals.set(id, callback); return id; },
-    clearInterval: id => intervals.delete(id),
     MutationObserver: class {
       constructor(callback) { observer = this; this.callback = callback; }
       observe() {}
       disconnect() { this.disconnected = true; }
     },
   };
-  return { context, properties, writes, intervals, events, rootElement, get observer() { return observer; } };
+  return { context, properties, writes, events, rootElement, get observer() { return observer; } };
 }
 
 const wallpaperOrigins = [...new Set(manifest.content_scripts
@@ -64,41 +60,31 @@ for (const origin of wallpaperOrigins) {
   });
 }
 
-test('stationary tabs do not rewrite styles; moved windows still align', () => {
+test('alignment updates on browser events and skips redundant style writes', () => {
   const f = fixture();
   vm.runInNewContext(source, f.context);
   f.writes.length = 0;
-  const tick = [...f.intervals.values()][0];
-  for (let i = 0; i < 20; i++) tick();
-  assert.equal(f.writes.length, 0);
-  f.context.window.screenX += 100;
-  tick();
-  assert.deepEqual(f.writes, [['--cgh-wallpaper-position', '-188px -132px']]);
+  for (const event of ['resize', 'focus', 'pageshow']) {
+    f.events.get(event)();
+    assert.equal(f.writes.length, 0);
+    f.context.window.screenX += 100;
+    f.events.get(event)();
+    assert.equal(f.writes.length, 1);
+    assert.equal(f.writes[0][0], '--cgh-wallpaper-position');
+    f.writes.length = 0;
+  }
 });
 
-test('hidden tabs suspend polling and realign immediately when visible', () => {
+test('hidden tabs realign when they become visible', () => {
   const f = fixture({ hidden: true });
   vm.runInNewContext(source, f.context);
-  assert.equal(f.intervals.size, 0);
-  f.context.document.hidden = false;
-  f.events.get('visibilitychange')();
-  assert.equal(f.intervals.size, 1);
-  f.context.document.hidden = true;
-  f.events.get('visibilitychange')();
-  assert.equal(f.intervals.size, 0);
-  f.writes.length = 0;
+  assert.equal(f.properties.has('--cgh-wallpaper-position'), false);
   f.context.window.screenX += 100;
   f.events.get('resize')();
-  assert.equal(f.writes.length, 0);
+  assert.equal(f.properties.has('--cgh-wallpaper-position'), false);
   f.context.document.hidden = false;
   f.events.get('visibilitychange')();
   assert.equal(f.properties.get('--cgh-wallpaper-position'), '-188px -132px');
-  f.events.get('pageshow')();
-  assert.equal(f.intervals.size, 1);
-  f.events.get('pagehide')();
-  assert.equal(f.intervals.size, 0);
-  f.events.get('pageshow')();
-  assert.equal(f.intervals.size, 1);
 });
 
 test('zero window geometry preserves the last valid alignment', () => {

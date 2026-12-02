@@ -1,40 +1,6 @@
 "use strict";
 
-// Markentum daily reading, using Browser Glass’s shared Tahoe background.
-const FLAVOURS = ["rosepine-moon", "frappe", "macchiato", "mocha"];
-
 const $ = (id) => document.getElementById(id);
-
-/* ---- storage ---------------------------------------------------------- */
-
-const get = (keys) =>
-  new Promise((resolve) => chrome.storage.local.get(keys, resolve));
-const set = (items) =>
-  new Promise((resolve) => chrome.storage.local.set(items, resolve));
-
-/* ---- flavour ---------------------------------------------------------- */
-
-function applyFlavour(name) {
-  document.documentElement.dataset.flavour = name;
-  $("flavour").textContent = name;
-}
-
-async function initFlavour() {
-  const { flavour } = await get("flavour");
-  applyFlavour(FLAVOURS.includes(flavour) ? flavour : FLAVOURS[0]);
-
-  $("flavour").addEventListener("click", async () => {
-    const next =
-      FLAVOURS[
-        (FLAVOURS.indexOf(document.documentElement.dataset.flavour) + 1) %
-          FLAVOURS.length
-      ];
-    applyFlavour(next);
-    await set({ flavour: next });
-  });
-}
-
-/* ---- lesson ----------------------------------------------------------- */
 
 function render(lesson) {
   $("claim").textContent = lesson.title;
@@ -43,7 +9,6 @@ function render(lesson) {
   $("author").textContent = lesson.author || "";
   $("lesson").hidden = false;
   $("empty-state").hidden = true;
-  $("rotate").disabled = false;
 }
 
 /**
@@ -82,33 +47,6 @@ async function initLesson() {
   }
   if (!Array.isArray(lessons) || lessons.length === 0) return;
 
-  const day = today();
-  const base = hash(day) % lessons.length;
-
-  // The rotation is an offset from the day's lesson rather than an absolute
-  // index, and it is scoped to the day it was made: skip past one you have
-  // already taken in and tomorrow still arrives on its own. Stored, so the
-  // skip holds across tabs instead of snapping back on the next one.
-  const stored = (await get("rotation")).rotation;
-  let offset = stored && stored.day === day && Number.isSafeInteger(stored.offset) && stored.offset >= 0 ? stored.offset % lessons.length : 0;
-
-  const draw = () => render(lessons[(base + offset) % lessons.length]);
-  draw();
-
-  const rotate = () => {
-    offset = (offset + 1) % lessons.length;
-    draw();
-    set({ rotation: { day, offset } });
-  };
-
-  $("rotate").addEventListener("click", rotate);
-  // `n` for the same thing, since the corner control is small on purpose and
-  // hands are usually on the keyboard when a new tab opens.
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "n" && !e.metaKey && !e.ctrlKey && !e.altKey && !e.repeat) rotate();
-  });
+  render(lessons[hash(today()) % lessons.length]);
 }
-
-// Theme and lessons load independently; neither delays the wallpaper.
-initFlavour();
 initLesson();

@@ -1,25 +1,8 @@
-:root[data-flavour="rosepine-moon"] {
+:root {
   --frame: #232136;
   --text: #e0def4;
-  --accent: #ea9a97; /* rose - Work */
-}
-:root[data-flavour="frappe"] {
-  --frame: #303446;
-  --text: #c6d0f5;
-  --accent: #ca9ee6; /* mauve - Personal */
-}
-:root[data-flavour="macchiato"] {
-  --frame: #24273a;
-  --text: #cad3f5;
-  --accent: #c6a0f6;
-}
-:root[data-flavour="mocha"] {
-  --frame: #1e1e2e;
-  --text: #cdd6f4;
-  --accent: #cba6f7;
-}
+  --accent: #ea9a97;
 
-:root {
   /* One face everywhere: JetBrainsMono Nerd Font, exactly what
      ghostty/dot-config/ghostty/config sets as font-family. The fallbacks only
      matter on a machine where the Brewfile cask has not been installed.
@@ -35,8 +18,7 @@
     Menlo, monospace;
 
   /* Applied to the claim, the body and the byline, so the three keep their
-     ratios. The corner credit and controls are chrome rather than content and
-     are deliberately left out - scaling those too just crowds the edges. */
+     ratios. */
   --scale: 1.18;
 
   /* The gap between the last line of the byline and the bottom edge. The
@@ -49,9 +31,8 @@
   A fixed gap is room given away, and a short window has none to give. The
   longest lesson build-lessons.py will emit is MAX_LEN, which at 880x440 fills
   the frame on its own. So the gap closes as the viewport shortens rather than
-  holding a number that only suits a full-height window. Keep enough room for
-  the fixed next/theme controls. Paired with the overflow rule on body: in the
-  case that still does not fit, the page scrolls rather than losing a line.
+  holding a number that only suits a full-height window. The page scrolls if
+  the lesson still does not fit.
 */
 @media (max-height: 780px) {
   :root {
@@ -198,48 +179,8 @@ body {
   display: none;
 }
 
-/* ---- corners ---------------------------------------------------------- */
-
-.controls {
-  position: fixed;
-  right: 1.4rem;
-  bottom: 1.15rem;
-  display: flex;
-  gap: 1.1rem;
-  padding: 0.75rem 1rem;
-  font-size: 0.875rem;
-  z-index: 1;
-}
-
 .lesson-copy {
   padding: clamp(1.25rem, 3vw, 1rem);
-}
-.controls {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-.ctl {
-  padding: 0.4rem 0.6rem;
-  border: none;
-  background: none;
-  color: #fff;
-  cursor: pointer;
-  font: inherit;
-  font-weight: 600;
-}
-.ctl:hover {
-  color: var(--accent);
-}
-.ctl:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-.ctl:disabled {
-  opacity: 0.4;
-  cursor: default;
 }
 [hidden] {
   display: none !important;
@@ -256,7 +197,6 @@ body {
 }
 @media (prefers-contrast: more) {
   .lesson-copy,
-  .controls,
   .empty-state {
     background: var(--frame);
   }
