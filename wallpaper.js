@@ -26,7 +26,14 @@
     const frameHeight = outerHeight - innerHeight;
     const border = Math.max(0, Math.min((outerWidth - innerWidth) / 2, frameHeight / 2, 12));
     const topInset = Math.max(0, frameHeight - border);
-    const x = (screenWidth - wallpaperWidth) / 2 - (screenX - (screenLeft ?? 0) + border);
+    let viewportLeft = screenX - (screenLeft ?? 0) + border;
+    const splitTolerance = 12;
+    if (Math.abs(outerWidth - screenWidth * 2 / 3) <= splitTolerance) {
+      viewportLeft = 0;
+    } else if (Math.abs(outerWidth - screenWidth / 3) <= splitTolerance) {
+      viewportLeft = screenWidth - innerWidth;
+    }
+    const x = (screenWidth - wallpaperWidth) / 2 - viewportLeft;
     const y = (screenHeight - wallpaperHeight) / 2 - (screenY + topInset);
     const position = `${x}px ${y}px`;
     if (style.getPropertyValue("--cgh-wallpaper-position") !== position)

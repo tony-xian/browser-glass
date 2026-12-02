@@ -87,6 +87,20 @@ test('hidden tabs realign when they become visible', () => {
   assert.equal(f.properties.get('--cgh-wallpaper-position'), '-188px -132px');
 });
 
+test('two-thirds and one-third windows use fixed left and right crops respectively', () => {
+  const f = fixture();
+  const win = f.context.window;
+  Object.assign(win, { outerWidth: 1698, innerWidth: 1698, screenX: 450 });
+  vm.runInNewContext(source, f.context);
+  assert.equal(f.properties.get('--cgh-wallpaper-position'), '0px -140px');
+  Object.assign(win, { outerWidth: 845, innerWidth: 845, screenX: 850 });
+  f.events.get('resize')();
+  assert.equal(f.properties.get('--cgh-wallpaper-position'), '-1715px -140px');
+  win.screenX = 100;
+  f.events.get('focus')();
+  assert.equal(f.properties.get('--cgh-wallpaper-position'), '-1715px -140px');
+});
+
 test('zero window geometry preserves the last valid alignment', () => {
   const f = fixture();
   vm.runInNewContext(source, f.context);
