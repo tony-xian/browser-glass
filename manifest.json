@@ -12,11 +12,6 @@
       "css": ["glass.css"]
     },
     {
-      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
-      "js": ["content.js"],
-      "run_at": "document_idle"
-    },
-    {
       "matches": ["https://gemini.google.com/*"],
       "js": ["wallpaper.js"],
       "run_at": "document_start",

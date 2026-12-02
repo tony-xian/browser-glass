@@ -125,14 +125,6 @@ test('initializes when html appears, before DOMContentLoaded', () => {
   assert.equal(f.events.has('DOMContentLoaded'), false);
 });
 
-// Keep DOM-dependent shortcut behavior at its established startup timing.
-test('ChatGPT shortcuts still initialize at document_idle', () => {
-  const entries = manifest.content_scripts.filter(entry => entry.js?.includes('content.js'));
-  assert.equal(entries.length, 1);
-  assert.equal(entries[0].run_at, 'document_idle');
-  assert.deepEqual(entries[0].matches, ['https://chatgpt.com/*', 'https://chat.openai.com/*']);
-});
-
 test('ChatGPT glass CSS is injected alongside the early wallpaper', () => {
   for (const origin of ['https://chatgpt.com/*', 'https://chat.openai.com/*']) {
     const entries = manifest.content_scripts.filter(entry => entry.matches.includes(origin));

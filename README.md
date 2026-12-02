@@ -1,6 +1,6 @@
 # Browser Glass
 
-Tahoe wallpaper and glass styling for ChatGPT, Gemini, Gemini Enterprise (Vertex AI Search), DuckDuckGo, YouTube, HackerTube, Docker, GitHub, and Reddit, with ChatGPT reasoning shortcuts and Markentum daily reading lessons on the new tab page.
+Tahoe wallpaper and glass styling for ChatGPT, Gemini, Gemini Enterprise (Vertex AI Search), DuckDuckGo, YouTube, HackerTube, Docker, GitHub, and Reddit, with Markentum daily reading lessons on the new tab page.
 
 Version 0.9.3.
 
@@ -18,9 +18,7 @@ Version 0.9.3.
 - Reveals the wallpaper around YouTube's watch-page player and disables its ambient background glow.
 - Adds glass reading surfaces to Docker Docs, following its light or dark theme, and translucent sections on docker.com.
 - Adds the wallpaper and glass posts and community panels to Reddit, following its light or dark theme.
-- Adds a manual Shift+Tab reasoning shortcut to ChatGPT, preserving picker discovery and focus restoration. It does no work until you use the shortcut.
-- Uses static extension CSS to hide the picker while the shortcut runs.
-- Starts the wallpaper and glass CSS at `document_start`, so the image can load while the page is still loading. ChatGPT reasoning shortcuts keep their stable `document_idle` startup timing.
+- Starts the wallpaper and glass CSS at `document_start`, so the image can load while the page is still loading.
 - Loads the wallpaper directly from extension CSS with a runtime extension URL override, pauses alignment polling in hidden tabs, and updates styles only when window geometry changes.
 
 ## Install in Vivaldi
@@ -29,37 +27,6 @@ Version 0.9.3.
 2. Enable **Developer mode**.
 3. Choose **Load unpacked** and select this folder.
 4. Refresh ChatGPT, Gemini, Gemini Enterprise, DuckDuckGo, YouTube, HackerTube, Docker, GitHub, and Reddit tabs after loading the extension.
-
-Shortcut: **Shift+Tab** cycles Instant → Medium → High → Instant. XHigh/Pro remain manual-only.
-
-## Install the redirect in Safari
-
-Build the Safari extension from this folder:
-
-```sh
-python3 -B scripts/build-safari.py
-```
-
-This creates `build/safari`, a redirect-only extension using the same rules as
-the Vivaldi version. It requests access to YouTube only and does not change
-Safari's new tab page or website styling.
-
-In Safari versions with **Add Temporary Extension**:
-
-1. Open **Safari → Settings → Advanced** and enable **Show features for web developers**.
-2. In **Settings → Developer**, click **Add Temporary Extension…** and authenticate if prompted.
-3. Select this repository's `build/safari` folder.
-4. Enable **Browser Glass Redirect** in **Settings → Extensions** and allow access to `youtube.com` and `www.youtube.com` when prompted. Enable it for each Safari profile where you want redirects.
-5. Open `https://www.youtube.com/` to check that it redirects to HackerTube. Video links should still open on YouTube.
-
-Safari removes temporary extensions when it quits or after 24 hours; add the
-folder again to restore the redirect. For a persistent installation, package
-`build/safari` as a Safari web extension app using Xcode and sign it for
-distribution. See Apple's [installation instructions](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension)
-and [packaging instructions](https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari).
-
-After changing the redirect rules, run the build command again and reload the
-temporary extension in Safari's Extensions settings.
 
 ## Same extension ID on every Mac
 
@@ -131,7 +98,7 @@ per profile after switching from the separate Markentum extension.
 
 ## Verify wallpaper startup
 
-Run `node --test tests/*.test.cjs` to check early wallpaper initialization on all supported sites, hidden-tab polling, window alignment, and idle shortcut behavior and ChatGPT shortcut startup timing.
+Run `node --test tests/*.test.cjs` to check early wallpaper initialization on all supported sites, hidden-tab polling, and window alignment.
 
 Run `python3 -B -m unittest discover -s tests -v` for the reading-note parser.
 The Node suite also checks daily selection, rotation, themes, and missing lessons.

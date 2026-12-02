@@ -39,15 +39,6 @@ html .MainContentSurface-EnuIYE *::selection {
   color: rgb(var(--cgh-crust)) !important;
 }
 
-/* Keep the shortcut-opened picker hidden without injecting a runtime style. */
-html[data-chatgpt-thinking-helper-stealth="true"] [data-radix-popper-content-wrapper] {
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transition: none !important;
-  animation: none !important;
-}
-
 html,
 body,
 #root {

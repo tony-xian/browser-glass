@@ -16,3 +16,18 @@ test('the manifest pins the same extension ID across checkout paths and Macs', (
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
   assert.ok(readme.includes(`chrome-extension://${id}/index.html`));
 });
+
+test('files referenced by the manifest exist', () => {
+  const assets = new Set([
+    ...manifest.content_scripts.flatMap(({ js = [], css = [] }) => [...js, ...css]),
+    ...manifest.web_accessible_resources.flatMap(({ resources }) => resources),
+    ...Object.values(manifest.chrome_url_overrides),
+    ...manifest.declarative_net_request.rule_resources.map(rule => rule.path),
+    ...Object.values(manifest.icons),
+  ]);
+
+  for (const asset of assets) {
+    const file = fs.statSync(path.join(root, asset), { throwIfNoEntry: false });
+    assert.ok(file?.isFile(), `Missing manifest file: ${asset}`);
+  }
+});
