@@ -2,3 +2,26 @@
 #browser.auto-hide.unified-ui:not(.first-start) {
   padding: 0;
 }
+
+/* Tint the browser bars with the blue sampled from the top of Tahoe. */
+#browser {
+  --cgh-tahoe-sky: #3988c1;
+  --cgh-tahoe-tint: 42%;
+}
+
+#browser:not(.transparent-tabbar) #tabs-tabbar-container {
+  background-color: color-mix(in srgb, var(--cgh-tahoe-sky) var(--cgh-tahoe-tint), var(--colorTabBar, var(--colorBg)));
+}
+
+#browser:not(.unified-ui) .mainbar:has(.toolbar-addressbar.toolbar-visible) {
+  background-color: color-mix(in srgb, var(--cgh-tahoe-sky) var(--cgh-tahoe-tint), var(--cgh-address-bar-base, var(--colorBg)));
+}
+
+#browser.color-behind-tabs-off {
+  --cgh-address-bar-base: var(--colorAccentBg);
+}
+
+#browser.transparent-tabbar #tabs-tabbar-container,
+#browser.unified-ui .mainbar:has(.toolbar-addressbar.toolbar-visible) {
+  background-color: rgb(from var(--cgh-tahoe-sky) r g b / var(--cgh-tahoe-tint));
+}
